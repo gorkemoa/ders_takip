@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YKS Ders Takip Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> YKS Ders Takip Sistemi</h1>
+            <p>Çözdüğün soruları takip et, hedefine ulaş!</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="home">
+                <i class="fas fa-home"></i> Ana Sayfa
+            </button>
+            <button class="tab-btn" data-tab="daily">
+                <i class="fas fa-chart-line"></i> Günlük İlerleme
+            </button>
+            <button class="tab-btn" data-tab="monthly">
+                <i class="fas fa-calendar-alt"></i> Aylık İstatistikler
+            </button>
+            <button class="tab-btn" data-tab="thoughts">
+                <i class="fas fa-lightbulb"></i> Düşünceler
+            </button>
+        </nav>
+
+        <!-- Main Content Tabs -->
+        <div class="tab-content">
+            <!-- Home Tab -->
+            <div id="home-tab" class="tab-panel active">
+                <!-- Top Cards -->
+                <div class="top-cards">
+                    <div class="countdown-card">
+                        <div class="card-header">
+                            <i class="fas fa-clock"></i>
+                            <h3>YKS Sınavına Kalan Süre</h3>
+                        </div>
+                        <div class="countdown-display">
+                            <div class="time-unit">
+                                <span id="days">0</span>
+                                <label>Gün</label>
+                            </div>
+                            <div class="time-unit">
+                                <span id="hours">0</span>
+                                <label>Saat</label>
+                            </div>
+                            <div class="time-unit">
+                                <span id="minutes">0</span>
+                                <label>Dakika</label>
+                            </div>
+                            <div class="time-unit">
+                                <span id="seconds">0</span>
+                                <label>Saniye</label>
+                            </div>
+                        </div>
+                        <div class="exam-date">14 Haziran 2025 - YKS Sınavı</div>
+                    </div>
+
+                    <div class="daily-thought-card">
+                        <div class="card-header">
+                            <i class="fas fa-comment-dots"></i>
+                            <h3>Günlük Düşünce</h3>
+                        </div>
+                        <textarea id="daily-thought" placeholder="Bugünkü deneyimlerinizi yazın..."></textarea>
+                        <div class="thought-status">Henüz kaydedilmedi</div>
+                        <button id="save-thought" class="btn-save">
+                            <i class="fas fa-save"></i> Kaydet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Subject Form -->
+                <div class="add-subject-section">
+                    <div class="add-subject-card">
+                        <div class="card-header">
+                            <i class="fas fa-plus-circle"></i>
+                            <h3>Yeni Ders Ekle</h3>
+                        </div>
+                        <form id="add-subject-form">
+                            <div class="form-row">
+                                <input type="text" id="new-subject-name" placeholder="Ders adı (örn: Türkçe, Tarih...)" required>
+                                <button type="submit" class="btn-add-subject">
+                                    <i class="fas fa-plus"></i> Ekle
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Subject Cards -->
+                <div class="subjects-grid" id="subjects-grid">
+                    <div class="subject-card" data-subject="matematik">
+                        <div class="subject-header">
+                            <span class="subject-name">Matematik</span>
+                            <span class="daily-count">0</span>
+                        </div>
+                        <div class="subject-main">
+                            <span class="question-count">0</span>
+                            <span class="question-label">soru</span>
+                        </div>
+                        <div class="subject-controls">
+                            <button class="btn-decrease" onclick="dersTakip.decreaseQuestion('matematik')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-increase" onclick="dersTakip.increaseQuestion('matematik')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subject-actions">
+                            <button class="btn-edit" onclick="dersTakip.editSubject('matematik')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="dersTakip.deleteSubject('matematik')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="subject-card" data-subject="okuma-anlama">
+                        <div class="subject-header">
+                            <span class="subject-name">Okuma Anlama</span>
+                            <span class="daily-count">0</span>
+                        </div>
+                        <div class="subject-main">
+                            <span class="question-count">0</span>
+                            <span class="question-label">soru</span>
+                        </div>
+                        <div class="subject-controls">
+                            <button class="btn-decrease" onclick="dersTakip.decreaseQuestion('okuma-anlama')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-increase" onclick="dersTakip.increaseQuestion('okuma-anlama')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subject-actions">
+                            <button class="btn-edit" onclick="dersTakip.editSubject('okuma-anlama')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="dersTakip.deleteSubject('okuma-anlama')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="subject-card" data-subject="geometri">
+                        <div class="subject-header">
+                            <span class="subject-name">Geometri</span>
+                            <span class="daily-count">0</span>
+                        </div>
+                        <div class="subject-main">
+                            <span class="question-count">0</span>
+                            <span class="question-label">soru</span>
+                        </div>
+                        <div class="subject-controls">
+                            <button class="btn-decrease" onclick="dersTakip.decreaseQuestion('geometri')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-increase" onclick="dersTakip.increaseQuestion('geometri')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subject-actions">
+                            <button class="btn-edit" onclick="dersTakip.editSubject('geometri')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="dersTakip.deleteSubject('geometri')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="subject-card" data-subject="kimya">
+                        <div class="subject-header">
+                            <span class="subject-name">Kimya</span>
+                            <span class="daily-count">0</span>
+                        </div>
+                        <div class="subject-main">
+                            <span class="question-count">0</span>
+                            <span class="question-label">soru</span>
+                        </div>
+                        <div class="subject-controls">
+                            <button class="btn-decrease" onclick="dersTakip.decreaseQuestion('kimya')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-increase" onclick="dersTakip.increaseQuestion('kimya')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subject-actions">
+                            <button class="btn-edit" onclick="dersTakip.editSubject('kimya')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="dersTakip.deleteSubject('kimya')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="subject-card" data-subject="fizik">
+                        <div class="subject-header">
+                            <span class="subject-name">Fizik</span>
+                            <span class="daily-count">0</span>
+                        </div>
+                        <div class="subject-main">
+                            <span class="question-count">0</span>
+                            <span class="question-label">soru</span>
+                        </div>
+                        <div class="subject-controls">
+                            <button class="btn-decrease" onclick="dersTakip.decreaseQuestion('fizik')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-increase" onclick="dersTakip.increaseQuestion('fizik')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subject-actions">
+                            <button class="btn-edit" onclick="dersTakip.editSubject('fizik')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="dersTakip.deleteSubject('fizik')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="subject-card" data-subject="biyoloji">
+                        <div class="subject-header">
+                            <span class="subject-name">Biyoloji</span>
+                            <span class="daily-count">0</span>
+                        </div>
+                        <div class="subject-main">
+                            <span class="question-count">0</span>
+                            <span class="question-label">soru</span>
+                        </div>
+                        <div class="subject-controls">
+                            <button class="btn-decrease" onclick="dersTakip.decreaseQuestion('biyoloji')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-increase" onclick="dersTakip.increaseQuestion('biyoloji')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="subject-actions">
+                            <button class="btn-edit" onclick="dersTakip.editSubject('biyoloji')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="dersTakip.deleteSubject('biyoloji')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save and Reset Section -->
+                <div class="save-reset-section">
+                    <div class="save-reset-card">
+                        <div class="card-header">
+                            <i class="fas fa-save"></i>
+                            <h3>Kaydet ve Sıfırla</h3>
+                        </div>
+                        <div class="save-reset-content">
+                            <button id="save-progress" class="btn-save-progress">
+                                <i class="fas fa-save"></i> İlerlemeyi Kaydet
+                            </button>
+                            <button id="reset-daily" class="btn-reset-daily">
+                                <i class="fas fa-redo"></i> Günlük Sayıları Sıfırla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Summary -->
+                <div class="summary-section">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Bugünün Özeti</h3>
+                        </div>
+                        <div class="summary-content">
+                            <div class="daily-total">
+                                <span id="daily-total">0</span>
+                            </div>
+                            <div class="daily-date" id="daily-date">04 September 2025 tarihinde çözülen sorular</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Records -->
+                <div class="records-section">
+                    <div class="records-card">
+                        <div class="card-header">
+                            <i class="fas fa-history"></i>
+                            <h3>Kaydedilen İlerlemeler</h3>
+                        </div>
+                        <div class="records-content">
+                            <div id="records-list" class="records-list">
+                                <div class="empty-records">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>Henüz kayıt bulunmuyor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other tabs content will be added here -->
+            <div id="daily-tab" class="tab-panel">
+                <h2>Günlük İlerleme</h2>
+                <p>Bu bölüm yakında eklenecek...</p>
+            </div>
+
+            <div id="monthly-tab" class="tab-panel">
+                <h2>Aylık İstatistikler</h2>
+                <p>Bu bölüm yakında eklenecek...</p>
+            </div>
+
+            <div id="thoughts-tab" class="tab-panel">
+                <h2>Düşünceler</h2>
+                <p>Bu bölüm yakında eklenecek...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
